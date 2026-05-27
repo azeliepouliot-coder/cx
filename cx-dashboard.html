@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CX Executive Sponsor Program · Dialogue</title>
+<style>
+/* ── TOKENS ────────────────────────────────────────────── */
+:root {
+  --sidebar-w:  172px;
+  --sidebar-bg: #FFFFFF;
+  --bg:         #F9F8F5;
+  --card:       #FFFFFF;
+  --accent:     #E8633A;
+  --accent-lt:  #FDEEE8;
+  --green:      #2DA06C;
+  --green-lt:   #E6F7EF;
+  --red:        #D03025;
+  --red-lt:     #FEE8E6;
+  --amber:      #C97C00;
+  --amber-lt:   #FEF4E0;
+  --purple:     #6A35C2;
+  --purple-lt:  #F0EBFC;
+  --blue:       #2563EB;
+  --text:       #111111;
+  --text-mid:   #555555;
+  --text-muted: #9A9A9A;
+  --border:     #E8E8E8;
+  --border-lt:  #F2F2F0;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+}
+
+/* ── SIDEBAR ───────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  user-select: none;
+}
+.sb-logo {
+  padding: 16px 16px 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid var(--border);
+}
+.sb-heart { font-size: 15px; color: var(--accent); }
+.sb-wordmark { font-size: 14px; font-weight: 700; letter-spacing: -.3px; }
+
+.sb-section {
+  padding: 13px 16px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sb-nav { flex: 1; padding: 2px 8px 8px; overflow-y: auto; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-mid);
+  font-size: 13px;
+  margin-bottom: 1px;
+  transition: background .1s, color .1s;
+}
+.nav-item:hover { background: var(--border-lt); color: var(--text); }
+.nav-item.active { background: var(--accent-lt); color: var(--text); font-weight: 600; }
+.nav-num { font-size: 11px; color: var(--text-muted); min-width: 14px; text-align: right; }
+.nav-lbl { flex: 1; }
+.nav-chip {
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 9px;
+  min-width: 18px;
+  text-align: center;
+}
+
+.sb-foot {
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+}
+.sb-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+  cursor: pointer;
+}
+.sb-slack { font-size: 11px; color: var(--accent); font-weight: 600; cursor: pointer; }
+
+/* ── MAIN ──────────────────────────────────────────────── */
+.main { margin-left: var(--sidebar-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── TOPBAR ────────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 90;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 9px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.tb-updated {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: white;
+  font-size: 12px;
+  color: var(--text-mid);
+}
+.tb-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 2px rgba(45,160,108,.2);
+  flex-shrink: 0;
+}
+.tb-quarter {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: white;
+}
+.q-ring { width: 30px; height: 30px; flex-shrink: 0; }
+.q-info { line-height: 1.25; }
+.q-title { font-size: 12px; font-weight: 700; }
+.q-sub   { font-size: 10px; color: var(--text-muted); }
+.tb-help {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text-muted);
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+
+/* ── PAGES ─────────────────────────────────────────────── */
+.page { display: none; padding: 26px 28px 56px; max-width: 1380px; }
+.page.active { display: block; }
+
+.breadcrumb {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.page-title {
+  font-size: 34px; font-weight: 800; letter-spacing: -1px; line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.page-title i {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: -.5px;
+}
+
+/* ── SECTION HEADS ──────────────────────────────────────── */
+.sh { margin-bottom: 10px; }
+.sh-lbl { font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+.sh-sub { font-size: 12px; color: var(--text-muted); }
+
+/* ── BANNER ─────────────────────────────────────────────── */
+.banner {
+  background: #EEF5FF; border: 1px solid #C8DCFC;
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 12px; color: var(--blue);
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 18px;
+}
+
+/* ── STAT CARDS ─────────────────────────────────────────── */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  position: relative;
+}
+.stat-card.al-red    { border-left: 3px solid var(--red); }
+.stat-card.al-green  { border-left: 3px solid var(--green); }
+.stat-card.al-amber  { border-left: 3px solid var(--amber); }
+.stat-card.al-purple { border-left: 3px solid var(--purple); }
+
+.stat-ring { position: absolute; top: 14px; right: 14px; }
+.stat-lbl {
+  font-size: 10px; font-weight: 700; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;
+}
+.stat-val {
+  font-size: 30px; font-weight: 800; letter-spacing: -1px;
+  line-height: 1; margin-bottom: 4px; color: var(--text);
+}
+.stat-val.c-red    { color: var(--red); }
+.stat-val.c-green  { color: var(--green); }
+.stat-val.c-amber  { color: var(--amber); }
+.stat-val.c-purple { color: var(--purple); }
+.stat-sub { font-size: 11px; color: var(--text-muted); }
+
+/* SVG ring helper */
+.ring-svg { width: 38px; height: 38px; }
+
+/* ── ACTION ITEMS ───────────────────────────────────────── */
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+.action-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  border-left-width: 3px;
+  padding: 13px 14px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  transition: background .1s;
+}
+.action-item:hover { background: #FAFAF8; }
+.action-item.c-red    { border-left-color: var(--red); }
+.action-item.c-amber  { border-left-color: var(--amber); }
+.action-item.c-green  { border-left-color: var(--green); }
+.action-item.c-purple { border-left-color: var(--purple); }
+.ai-ico  { font-size: 17px; flex-shrink: 0; }
+.ai-body { flex: 1; min-width: 0; }
+.ai-ttl  { font-size: 13px; font-weight: 600; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ai-sub  { font-size: 11px; color: var(--text-muted); }
+.ai-arr  { color: var(--text-muted); font-size: 15px; flex-shrink: 0; }
+
+/* ── TWO-COL ────────────────────────────────────────────── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ── CARD ───────────────────────────────────────────────── */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.card-hd {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+
+/* ── BREAKDOWN ──────────────────────────────────────────── */
+.bk-row { display: flex; align-items: center; gap: 10px; padding: 9px 16px; border-bottom: 1px solid var(--border-lt); }
+.bk-row:last-child { border-bottom: none; }
+.bk-dot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.bk-name { font-size: 13px; font-weight: 500; min-width: 90px; }
+.bk-bar  { flex: 1; height: 5px; background: var(--border-lt); border-radius: 3px; overflow: hidden; }
+.bk-fill { height: 100%; border-radius: 3px; }
+.bk-n    { font-size: 12px; font-weight: 700; min-width: 24px; text-align: right; }
+.bk-pct  { font-size: 11px; color: var(--text-muted); min-width: 34px; text-align: right; }
+
+/* ── SPONSOR LOAD TABLE ─────────────────────────────────── */
+.load-row { display: flex; align-items: center; gap: 10px; padding: 8px 16px; border-bottom: 1px solid var(--border-lt); }
+.load-row:last-child { border-bottom: none; }
+.load-ava { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; flex-shrink: 0; }
+.load-name { font-size: 12px; font-weight: 600; min-width: 100px; }
+.load-bar  { flex: 1; height: 5px; background: var(--border-lt); border-radius: 3px; overflow: hidden; }
+.load-fill { height: 100%; border-radius: 3px; background: var(--green); }
+.load-n    { font-size: 12px; font-weight: 700; min-width: 22px; text-align: right; }
+.load-cyc  { font-size: 11px; color: var(--text-muted); min-width: 50px; text-align: right; }
+
+/* ── WAITLIST HEADER ────────────────────────────────────── */
+.wl-bar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--purple);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 10px;
+}
+.wl-lbl { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--purple); margin-bottom: 2px; }
+.wl-sub { font-size: 12px; color: var(--text-muted); }
+
+/* ── TABLES ─────────────────────────────────────────────── */
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  padding: 8px 14px; text-align: left;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer; user-select: none; white-space: nowrap;
+}
+thead th:hover { color: var(--text); }
+tbody tr { border-bottom: 1px solid var(--border-lt); transition: background .08s; }
+tbody tr:hover { background: #FAFAF8; }
+tbody tr:last-child { border-bottom: none; }
+tbody td { padding: 9px 14px; vertical-align: middle; }
+
+.acct-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.acct-seg  { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+/* ── AVATAR ─────────────────────────────────────────────── */
+.ava-group { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ava {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; flex-shrink: 0;
+}
+.ava-name { font-size: 12px; }
+
+/* ── BADGES ─────────────────────────────────────────────── */
+.badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.b-cycle  { background: var(--green-lt);  color: #1A6B4A; }
+.b-new    { background: #EEF2FF;          color: #3730A3; }
+.b-noresp { background: var(--amber-lt);  color: #7A4A00; }
+.b-hold   { background: var(--border-lt); color: #6B7280; border: 1px solid var(--border); }
+.b-overdue{ background: var(--red-lt);    color: #991B1B; }
+.b-pend   { background: var(--purple-lt); color: #5B21B6; }
+.b-ent    { background: #EEF2FF; color: #3730A3; }
+.b-mid    { background: var(--purple-lt); color: #5B21B6; }
+.b-par    { background: #FFF7ED; color: #9A3412; }
+.b-sl     { background: #FEFCE8; color: #713F12; }
+.b-null   { background: var(--border-lt); color: var(--text-muted); }
+
+/* ── SCORE ──────────────────────────────────────────────── */
+.score { font-weight: 700; font-size: 13px; }
+.sc-hi  { color: var(--green); }
+.sc-mid { color: var(--amber); }
+.sc-lo  { color: var(--red);   }
+.sc-nil { color: var(--text-muted); }
+
+/* ── FILTER BAR ─────────────────────────────────────────── */
+.fbar { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.f-inp {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text);
+  background: white;
+  outline: none;
+  font-family: inherit;
+}
+.f-inp:focus { border-color: #888; }
+.f-inp.wide { width: 170px; }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px; font-weight: 600;
+  border: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: all .15s; font-family: inherit;
+}
+.btn-accent  { background: var(--accent); color: white; }
+.btn-accent:hover  { background: #D4562E; }
+.btn-outline { background: white; color: var(--text); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: #888; }
+
+/* ── SPONSOR GRID ───────────────────────────────────────── */
+.sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.sp-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.sp-hd { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sp-ava { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+.sp-name { font-size: 13px; font-weight: 700; }
+.sp-meta { font-size: 11px; color: var(--text-muted); }
+.sp-nums { display: flex; gap: 16px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-lt); }
+.sp-nv { font-size: 19px; font-weight: 800; line-height: 1; }
+.sp-nl { font-size: 9px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-top: 2px; }
+.sp-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--border-lt); font-size: 12px; }
+.sp-row:last-child { border-bottom: none; }
+.sp-rn { font-weight: 500; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ── SF ──────────────────────────────────────────────────── */
+.sf-hero {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 28px; text-align: center; margin-bottom: 14px;
+}
+.sf-ico   { font-size: 34px; margin-bottom: 8px; }
+.sf-title { font-size: 15px; font-weight: 800; margin-bottom: 5px; }
+.sf-desc  { font-size: 12px; color: var(--text-mid); max-width: 460px; margin: 0 auto 14px; line-height: 1.6; }
+.sf-flds  { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; text-align: left; }
+.sf-fld   { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 9px 11px; display: flex; align-items: flex-start; gap: 7px; }
+.sf-fi    { font-size: 13px; }
+.sf-fn    { font-size: 11px; font-weight: 600; }
+.sf-fp    { font-size: 10px; color: var(--text-muted); font-family: 'SF Mono', 'Fira Code', monospace; margin-top: 1px; }
+
+/* ── AUDIT ───────────────────────────────────────────────── */
+.au-row { display: flex; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--border-lt); align-items: flex-start; }
+.au-row:last-child { border-bottom: none; }
+.au-t   { font-size: 11px; color: var(--text-muted); min-width: 128px; white-space: nowrap; }
+.au-ico { font-size: 13px; line-height: 1.6; }
+.au-msg strong { font-weight: 600; font-size: 13px; }
+.au-by  { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+/* ── MODAL ───────────────────────────────────────────────── */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.32); z-index: 200; align-items: center; justify-content: center; }
+.overlay.open { display: flex; }
+.modal { background: white; border-radius: 10px; padding: 24px; width: 480px; max-width: 96vw; box-shadow: 0 16px 48px rgba(0,0,0,.16); }
+.m-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+.m-sub   { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+.f-grp   { margin-bottom: 13px; }
+.f-lbl   { display: block; font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-mid); margin-bottom: 5px; }
+.f-inp2  { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-family: inherit; outline: none; }
+.f-inp2:focus { border-color: #888; }
+.m-foot  { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+
+/* ── EMPTY ───────────────────────────────────────────────── */
+.empty { padding: 32px; text-align: center; color: var(--text-muted); font-size: 13px; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .stat-row   { grid-template-columns: 1fr 1fr; }
+  .action-grid{ grid-template-columns: 1fr; }
+  .two-col    { grid-template-columns: 1fr; }
+  .sp-grid    { grid-template-columns: 1fr 1fr; }
+  .sf-flds    { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .sp-grid { grid-template-columns: 1fr; }
+  .sf-flds { grid-template-columns: 1fr; }
+  .sidebar { transform: translateX(-100%); }
+  .main    { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ╔══ SIDEBAR ═══════════════════════════════════════════╗ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <span class="sb-heart">♡</span>
+    <span class="sb-wordmark">Dialogue</span>
+  </div>
+  <div class="sb-section">CX Program</div>
+  <nav class="sb-nav">
+    <div class="nav-item active" onclick="go('overview',this)">
+      <span class="nav-num">1</span>
+      <span class="nav-lbl">Overview</span>
+    </div>
+    <div class="nav-item" onclick="go('accounts',this)">
+      <span class="nav-num">2</span>
+      <span class="nav-lbl">Accounts &amp; Waitlist</span>
+      <span class="nav-chip" id="navChip">0</span>
+    </div>
+    <div class="nav-item" onclick="go('sponsors',this)">
+      <span class="nav-num">3</span>
+      <span class="nav-lbl">Exec Sponsors</span>
+    </div>
+    <div class="nav-item" onclick="go('salesforce',this)">
+      <span class="nav-num">4</span>
+      <span class="nav-lbl">Salesforce</span>
+    </div>
+    <div class="nav-item" onclick="go('audit',this)">
+      <span class="nav-num">5</span>
+      <span class="nav-lbl">Audit Log</span>
+    </div>
+  </nav>
+  <div class="sb-foot">
+    <div class="sb-toggle">🌙 Light mode</div>
+    <div class="sb-slack">#cx-program on Slack</div>
+  </div>
+</aside>
+<!-- ╚══════════════════════════════════════════════════════╝ -->
+
+<div class="main">
+
+  <!-- ── TOPBAR ─────────────────────────────────────────── -->
+  <div class="topbar">
+    <div class="tb-updated">
+      <span class="tb-dot"></span>
+      Updated May 27, 2026
+    </div>
+    <div class="tb-quarter">
+      <!-- Cycle progress ring: Day ~422 of 730 (2-year cycle) = ~58% -->
+      <svg class="q-ring" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E8E8E8" stroke-width="3.5"/>
+        <circle cx="18" cy="18" r="15.9" fill="none" stroke="#2DA06C" stroke-width="3.5"
+                stroke-dasharray="58 42" stroke-dashoffset="25"
+                style="transition:.5s"/>
+      </svg>
+      <div class="q-info">
+        <div class="q-title">2025–26 Cycle</div>
+        <div class="q-sub">Year 2 of 2</div>
+      </div>
+    </div>
+    <div class="tb-help">?</div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════════════╗ -->
+  <!-- 1. OVERVIEW                                         -->
+  <!-- ╚══════════════════════════════════════════════════╝ -->
+  <div id="page-overview" class="page active">
+    <div class="breadcrumb">Overview · CX Executive Sponsor Program</div>
+    <h1 class="page-title">Where do we <i>stand?</i></h1>
+
+    <div class="banner">
+      ℹ️&nbsp; Data seeded from Notion as of May 27, 2026. Connect Salesforce for live ARR and health scores.
+    </div>
+
+    <!-- Stat cards -->
+    <div class="stat-row" id="statRow"></div>
+
+    <!-- Action items -->
+    <div class="sh">
+      <div class="sh-lbl">What needs attention?</div>
+      <div class="sh-sub">Accounts requiring action, ranked by urgency.</div>
+    </div>
+    <div class="action-grid" id="actionGrid"></div>
+
+    <!-- Breakdown + Load -->
+    <div class="two-col">
+      <div>
+        <div class="sh" style="margin-top:6px">
+          <div class="sh-lbl">Status Breakdown · All accounts</div>
+        </div>
+        <div class="card" id="bkCard"></div>
+      </div>
+      <div>
+        <div class="sh" style="margin-top:6px">
+          <div class="sh-lbl">Sponsor Load</div>
+        </div>
+        <div class="card" id="loadCard"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════════════╗ -->
+  <!-- 2. ACCOUNTS & WAITLIST                              -->
+  <!-- ╚══════════════════════════════════════════════════╝ -->
+  <div id="page-accounts" class="page">
+    <div class="breadcrumb">Accounts &amp; Waitlist · CX Executive Sponsor Program</div>
+    <h1 class="page-title">Account <i>list.</i></h1>
+
+    <!-- Waitlist -->
+    <div class="wl-bar">
+      <div>
+        <div class="wl-lbl">⏳ Pending Match · Exec Sponsor Waitlist</div>
+        <div class="wl-sub">Accounts flagged as needing (re)assignment to a CX exec sponsor.</div>
+      </div>
+      <button class="btn btn-accent" onclick="openModal()">＋ Add to Waitlist</button>
+    </div>
+    <div class="card" id="wlCard" style="margin-bottom:18px"></div>
+
+    <!-- All accounts -->
+    <div class="sh"><div class="sh-lbl">All Accounts · <span id="acctCt" style="font-weight:400;text-transform:none;letter-spacing:0;font-size:11px"></span></div></div>
+    <div class="card">
+      <div class="card-hd">
+        <div class="fbar">
+          <input class="f-inp wide" type="text" id="srch" placeholder="Search accounts…" oninput="renderTable()">
+          <select class="f-inp" id="fSt" onchange="renderTable()">
+            <option value="">All Statuses</option>
+            <option>In CX Cycle</option><option>NEW</option>
+            <option>No response</option><option>On Hold</option>
+          </select>
+          <select class="f-inp" id="fSp" onchange="renderTable()">
+            <option value="">All Sponsors</option>
+          </select>
+          <select class="f-inp" id="fSeg" onchange="renderTable()">
+            <option value="">All Segments</option>
+            <option>Enterprise</option><option>Mid-Market</option>
+            <option>Partner</option><option>Sun Life Account</option>
+          </select>
+        </div>
+        <button class="btn btn-outline" onclick="exportCSV()">↓ Export</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr>
+            <th onclick="sortBy('name')">Account</th>
+            <th onclick="sortBy('sponsor')">Exec Sponsor</th>
+            <th onclick="sortBy('status')">CX Status</th>
+            <th onclick="sortBy('score')">CX Score</th>
+            <th onclick="sortBy('segment')">Segment</th>
+            <th onclick="sortBy('csm')">GTM Owner</th>
+            <th onclick="sortBy('nextMeeting')">Next Meeting</th>
+            <th>Client Contact</th>
+            <th>Notes</th>
+          </tr></thead>
+          <tbody id="acctBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════════════╗ -->
+  <!-- 3. EXEC SPONSORS                                    -->
+  <!-- ╚══════════════════════════════════════════════════╝ -->
+  <div id="page-sponsors" class="page">
+    <div class="breadcrumb">Exec Sponsors · CX Executive Sponsor Program</div>
+    <h1 class="page-title">Sponsor <i>directory.</i></h1>
+    <div class="sh"><div class="sh-sub">2025–2026 cycle — account allocation per EMT exec sponsor.</div></div>
+    <div class="sp-grid" id="spGrid"></div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════════════╗ -->
+  <!-- 4. SALESFORCE                                       -->
+  <!-- ╚══════════════════════════════════════════════════╝ -->
+  <div id="page-salesforce" class="page">
+    <div class="breadcrumb">Salesforce · CX Executive Sponsor Program</div>
+    <h1 class="page-title">Live <i>data.</i></h1>
+
+    <div class="sf-hero">
+      <div class="sf-ico">⚡</div>
+      <div class="sf-title">Salesforce Integration</div>
+      <div class="sf-desc">
+        Connect your Salesforce instance to pull ARR, health scores, and opportunity data in real time.
+        Accounts below already have Salesforce Org IDs mapped from the Notion tracker.
+      </div>
+      <button class="btn btn-accent">Configure Salesforce</button>
+      <button class="btn btn-outline" style="margin-left:8px">View Setup Guide</button>
+      <div class="sf-flds">
+        <div class="sf-fld"><span class="sf-fi">🏢</span><div><div class="sf-fn">Account Name</div><div class="sf-fp">Account.Name</div></div></div>
+        <div class="sf-fld"><span class="sf-fi">💰</span><div><div class="sf-fn">Annual Recurring Revenue</div><div class="sf-fp">Opportunity.Amount</div></div></div>
+        <div class="sf-fld"><span class="sf-fi">👤</span><div><div class="sf-fn">CSM / AE Owner</div><div class="sf-fp">Account.OwnerId</div></div></div>
+        <div class="sf-fld"><span class="sf-fi">❤️</span><div><div class="sf-fn">Health Score</div><div class="sf-fp">Account.Health_Score__c</div></div></div>
+        <div class="sf-fld"><span class="sf-fi">📊</span><div><div class="sf-fn">CX Score (Custom)</div><div class="sf-fp">Account.CX_Score__c</div></div></div>
+        <div class="sf-fld"><span class="sf-fi">📅</span><div><div class="sf-fn">CX Last Meeting</div><div class="sf-fp">Account.CX_Last_Meeting__c</div></div></div>
+      </div>
+    </div>
+
+    <div class="sh"><div class="sh-lbl">Mapped Accounts · Salesforce Org IDs linked</div></div>
+    <div class="card">
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr>
+            <th>Account</th><th>Segment</th><th>SF Org ID</th>
+            <th>CX Status</th><th>Exec Sponsor</th>
+            <th>CX Score</th><th>ARR (indicative)</th><th>Health</th>
+          </tr></thead>
+          <tbody id="sfBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════════════╗ -->
+  <!-- 5. AUDIT LOG                                        -->
+  <!-- ╚══════════════════════════════════════════════════╝ -->
+  <div id="page-audit" class="page">
+    <div class="breadcrumb">Audit Log · CX Executive Sponsor Program</div>
+    <h1 class="page-title">Change <i>log.</i></h1>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
+      <button class="btn btn-outline" onclick="exportAudit()">↓ Export CSV</button>
+    </div>
+    <div class="card" id="auditCard"></div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ── MODAL ─────────────────────────────────────────────── -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="m-title">Add to Waitlist</div>
+    <div class="m-sub">Flag an account as pending an exec sponsor match</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="f-grp"><label class="f-lbl">Account Name *</label><input class="f-inp2" id="mName" type="text" placeholder="e.g. Acme Corp"></div>
+      <div class="f-grp"><label class="f-lbl">Segment</label><select class="f-inp2" id="mSeg"><option>Enterprise</option><option>Mid-Market</option><option>Partner</option><option>Sun Life Account</option></select></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="f-grp"><label class="f-lbl">Preferred Sponsor</label><input class="f-inp2" id="mSpons" type="text" placeholder="e.g. JN, Cherif"></div>
+      <div class="f-grp"><label class="f-lbl">SF Org ID</label><input class="f-inp2" id="mSfId" type="text" placeholder="0016A000…"></div>
+    </div>
+    <div class="f-grp"><label class="f-lbl">Client Executive Contact</label><input class="f-inp2" id="mContact" type="text" placeholder="Name, Title"></div>
+    <div class="f-grp"><label class="f-lbl">Notes / Context</label><textarea class="f-inp2" id="mNotes" rows="3" placeholder="Why this account needs a new sponsor, urgency…"></textarea></div>
+    <div class="m-foot">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-accent"  onclick="addToWaitlist()">Add to Waitlist</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────── -->
+<script>
+/* ─── DATA ──────────────────────────────────────────────── */
+const SEED = [
+  {name:"ADP",                    status:"NEW",         sponsor:"Alexis",           segment:"Partner",          score:null, csm:"Alex Gomez",       clientContact:"TBC",                                  needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHaBQAW", notes:""},
+  {name:"VetStrategy",            status:"NEW",         sponsor:"Kristine",         segment:"Enterprise",       score:null, csm:"",                 clientContact:"Paula Brar, Chief People Officer",     needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"Beneva",                 status:"NEW",         sponsor:"JN",               segment:"Partner",          score:null, csm:"Nick Petitclerc",  clientContact:"Éric Trudel, EVP",                     needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UICzQAO", notes:""},
+  {name:"West Fraser Timber",     status:"NEW",         sponsor:"Bram",             segment:"Enterprise",       score:null, csm:"",                 clientContact:"Gary Salmons, GM HR",                  needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"Canac",                  status:"NEW",         sponsor:"Melissa Trottier", segment:"Enterprise",       score:null, csm:"",                 clientContact:"Caroline Normand, Dir. RH",            needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"Equitable Life",         status:"NEW",         sponsor:"JN",               segment:"Partner",          score:null, csm:"Maria O'Reilly",   clientContact:"Marc Avaria, Group Insurance",         needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A00000RjdvCQAR", notes:""},
+  {name:"BFL Canada",             status:"NEW",         sponsor:"Valérie Brasseur", segment:"Partner",          score:null, csm:"Vanessa Despres",  clientContact:"Eric Vaillancourt, VP régional",       needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHEVQA4", notes:""},
+  {name:"Student Solutions",      status:"NEW",         sponsor:"JN",               segment:"Partner",          score:null, csm:"Erin Dixon",       clientContact:"Pat Lebel, VP Operations",             needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UICBQA4", notes:""},
+  {name:"Ville de Sherbrooke",    status:"NEW",         sponsor:"Melissa Trottier", segment:"Enterprise",       score:null, csm:"",                 clientContact:"Nathalie Carignan, Chef RH",           needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"CIMA+",                  status:"NEW",         sponsor:"JN",               segment:"Enterprise",       score:null, csm:"",                 clientContact:"Katia Millaire, VP Talent",            needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"Sienna Senior Living",   status:"NEW",         sponsor:"Kristine",         segment:"Enterprise",       score:null, csm:"",                 clientContact:"Olga Giovanniello, EVP People",        needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"CI Investment",          status:"NEW",         sponsor:"Navaid",           segment:"Enterprise",       score:null, csm:"",                 clientContact:"Sarah Schroeder, VP HR",               needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"Longo's",                status:"NEW",         sponsor:"Bram",             segment:"Enterprise",       score:null, csm:"",                 clientContact:"Liz Volk, CHRO",                       needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"",                   notes:""},
+  {name:"Aon",                    status:"NEW",         sponsor:"JN",               segment:"Partner",          score:null, csm:"Holly Yeung",      clientContact:"Joey Raheb, Chief Broking Officer",    needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHrHQAW", notes:""},
+  {name:"Metro",                  status:"NEW",         sponsor:"JN",               segment:"Enterprise",       score:null, csm:"Azélie Pouliot",   clientContact:"Geneviève Bich",                       needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UH1lQAG", notes:"On Hold"},
+  {name:"UAP & GPC",              status:"In CX Cycle", sponsor:"JN",               segment:"Enterprise",       score:3.9,  csm:"Azélie Pouliot",   clientContact:"Caroline Tremblay, VP RH",             needsReassign:true,  lastMeeting:"2025-05-27", nextMeeting:"2025-11-27", sfId:"0016A000005UHBWQA4", notes:""},
+  {name:"CSSPO",                  status:"NEW",         sponsor:"Melissa Trottier", segment:"Enterprise",       score:null, csm:"",                 clientContact:"Stéphane Lacasse, DG",                 needsReassign:false, lastMeeting:null,         nextMeeting:"2026-02-18", sfId:"0016A00000oBXD5QAO", notes:"Intro needs to be done (Aug 29)"},
+  {name:"Ville de Laval",         status:"In CX Cycle", sponsor:"Melissa Trottier", segment:"Enterprise",       score:3.9,  csm:"Melissa Trottier", clientContact:"Alain Charlebois, VP HR",               needsReassign:false, lastMeeting:"2025-06-09", nextMeeting:"2025-12-09", sfId:"0016A000005UIAEQA4", notes:""},
+  {name:"Responsive Group",       status:"No response", sponsor:"Spencer",          segment:"Enterprise",       score:null, csm:"",                 clientContact:"Shannon Holden",                       needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0013u00000yOwXCAA0", notes:""},
+  {name:"Chartwell",              status:"NEW",         sponsor:"Kristine",         segment:"Enterprise",       score:null, csm:"",                 clientContact:"Kim Gilliard, SVP HR",                 needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHsEQAW", notes:""},
+  {name:"TC Transcontinental",    status:null,          sponsor:"JN",               segment:"Enterprise",       score:null, csm:"Azélie Pouliot",   clientContact:"Lise White",                           needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHkiQAG", notes:""},
+  {name:"WSP",                    status:"In CX Cycle", sponsor:"Cherif",           segment:"Enterprise",       score:null, csm:"Melissa Trottier", clientContact:"Helene Thibault, VP HR",                needsReassign:false, lastMeeting:"2025-09-17", nextMeeting:"2026-03-17", sfId:"0016A000005UICdQAO", notes:""},
+  {name:"Mallette",               status:"In CX Cycle", sponsor:"Navaid",           segment:"Mid-Market",       score:null, csm:"Melissa Trottier", clientContact:"Daniel Gagné, Président",              needsReassign:false, lastMeeting:"2025-09-19", nextMeeting:"2026-03-19", sfId:"0016A000005UHrIQAW", notes:""},
+  {name:"Ontario Chiro Assoc.",   status:"NEW",         sponsor:"Kristine",         segment:"Enterprise",       score:null, csm:"",                 clientContact:"Caroline Brereton, CEO",               needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"006OH00000Suss1YAB", notes:""},
+  {name:"Sunbelt",                status:"NEW",         sponsor:"Bram",             segment:"Enterprise",       score:null, csm:"",                 clientContact:"Angelica Marshall, Sr. Director HR",   needsReassign:false, lastMeeting:null,         nextMeeting:"2026-03-01", sfId:"001JB000002UaXCYA0", notes:"New Client — first year in-cycle"},
+  {name:"BRP",                    status:null,          sponsor:"JN",               segment:"Enterprise",       score:null, csm:"Azélie Pouliot",   clientContact:"Sébastien Lauzière / Anne Le Breton",  needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UIH5QAO", notes:""},
+  {name:"MPAC",                   status:"NEW",         sponsor:"Cherif",           segment:"Enterprise",       score:null, csm:"",                 clientContact:"Nicole McNeill, President & CAO",      needsReassign:false, lastMeeting:null,         nextMeeting:"2025-12-01", sfId:"0016A000005UHyQQAW", notes:"New Client — first year in-cycle"},
+  {name:"Northwoodcare Inc",      status:"NEW",         sponsor:"Cherif",           segment:"Enterprise",       score:null, csm:"",                 clientContact:"Charbel Daniel, CEO",                  needsReassign:false, lastMeeting:null,         nextMeeting:"2025-12-16", sfId:"0016A00000EaqZ8QAJ", notes:"New Client — first year in-cycle"},
+  {name:"Promutuel",              status:"In CX Cycle", sponsor:"Cherif",           segment:"Mid-Market",       score:null, csm:"Melissa Trottier", clientContact:"Isabel Portelance, VP HR",              needsReassign:false, lastMeeting:"2025-09-15", nextMeeting:"2026-03-15", sfId:"0016A000005UI9TQAW", notes:""},
+  {name:"Willis Towers Watson",   status:"NEW",         sponsor:"Valérie Brasseur", segment:"Partner",          score:null, csm:"Holly Yeung",      clientContact:"TBC",                                  needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"001JB000002UbGMYA0", notes:""},
+  {name:"SGS",                    status:"In CX Cycle", sponsor:"Navaid",           segment:"Enterprise",       score:3.6,  csm:"Azélie Pouliot",   clientContact:"Kelly Gilbert, Sr. Manager",           needsReassign:false, lastMeeting:"2025-06-12", nextMeeting:"2025-12-12", sfId:"0016A00000dYn9wQAC", notes:""},
+  {name:"Workers Comp Alberta",   status:"No response", sponsor:"Melissa Trottier", segment:"Enterprise",       score:null, csm:"",                 clientContact:"Dayna Therien",                        needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0013u000011uaeTAAQ", notes:""},
+  {name:"Arthur J. Gallagher",    status:"NEW",         sponsor:"Alexandra Gomez",  segment:"Partner",          score:null, csm:"Holly Yeung",      clientContact:"Ezaque Lopes, CRO",                    needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000006VxFhQAK", notes:""},
+  {name:"Ubisoft",                status:"In CX Cycle", sponsor:"Cherif",           segment:"Enterprise",       score:null, csm:"Melissa Trottier", clientContact:"Catherine Lemyre, VP People",           needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UI9lQAG", notes:"Follow up Sept 15 '25"},
+  {name:"Greater Essex SB",       status:"NEW",         sponsor:"JN",               segment:"Enterprise",       score:null, csm:"",                 clientContact:"Kari Bryant, Superintendent HR",       needsReassign:true,  lastMeeting:null,         nextMeeting:"2026-03-01", sfId:"0016A00000oCCrBQAW", notes:""},
+  {name:"Sun Life US",            status:"In CX Cycle", sponsor:"Alexis",           segment:"Partner",          score:3.3,  csm:"Alex Gomez",       clientContact:"Jamie Smith",                          needsReassign:false, lastMeeting:"2025-05-28", nextMeeting:"2025-11-28", sfId:"001OH00000H9fTbYAJ", notes:""},
+  {name:"Raymond Chabot",         status:"NEW",         sponsor:"JN",               segment:"Enterprise",       score:null, csm:"Melissa Trottier", clientContact:"Nathalie Boyer, EVP & COO",            needsReassign:true,  lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UI9iQAG", notes:"Outreach sent August 2025"},
+  {name:"Sun Life Canada",        status:"On Hold",     sponsor:"JN",               segment:"Partner",          score:null, csm:"Alex Gomez",       clientContact:"Marie-Chantal Coté, EVP Health",       needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UH1jQAG", notes:""},
+  {name:"Couche-Tard",            status:"In CX Cycle", sponsor:"JN",               segment:"Enterprise",       score:4.3,  csm:"Melissa Trottier", clientContact:"Eduarda Da Costa / Mark Novak, VP HR", needsReassign:false, lastMeeting:"2025-05-06", nextMeeting:"2025-11-06", sfId:"0016A000005UIG8QAO", notes:""},
+  {name:"CGI",                    status:"In CX Cycle", sponsor:"Cherif",           segment:"Enterprise",       score:4.8,  csm:"Melissa Trottier", clientContact:"Steven Starace, CHRO",                 needsReassign:false, lastMeeting:"2025-05-15", nextMeeting:"2025-11-15", sfId:"0016A000005UHwxQAG", notes:""},
+  {name:"Mercer",                 status:"In CX Cycle", sponsor:"Cherif",           segment:"Partner",          score:4.2,  csm:"TBC",              clientContact:"Gwyneth Hall, Partner",                needsReassign:false, lastMeeting:"2025-04-28", nextMeeting:"2025-10-28", sfId:"0016A000005UHqmQAG", notes:""},
+  {name:"IBM (SL)",               status:"In CX Cycle", sponsor:"Kristine",         segment:"Sun Life Account", score:4.1,  csm:"Alex Gomez",       clientContact:"Sue Archer / Chandrima Collure",       needsReassign:true,  lastMeeting:"2025-07-10", nextMeeting:"2026-01-10", sfId:"0013u00001ChMRzAAN", notes:""},
+  {name:"BCF",                    status:"In CX Cycle", sponsor:"Cherif",           segment:"Mid-Market",       score:null, csm:"Melissa Trottier", clientContact:"Julie Doré, Managing Partner",          needsReassign:false, lastMeeting:"2025-09-29", nextMeeting:"2026-03-29", sfId:"0016A000005UIFmQAO", notes:"Briefing Note"},
+  {name:"Masco",                  status:"In CX Cycle", sponsor:"Melissa Trottier", segment:"Mid-Market",       score:4.2,  csm:"Melissa Trottier", clientContact:"Rita Perepelitsky, VP HR",              needsReassign:false, lastMeeting:"2025-06-19", nextMeeting:"2025-12-19", sfId:"001OH00000UafBSYAZ", notes:""},
+  {name:"La Vie en Rose",         status:"In CX Cycle", sponsor:"Melissa Trottier", segment:"Enterprise",       score:3.9,  csm:"Melissa Trottier", clientContact:"Lyne Raymond",                         needsReassign:false, lastMeeting:"2025-06-05", nextMeeting:"2025-12-05", sfId:"0016A00000AI8NbQAL", notes:""},
+  {name:"IGM Financial",          status:"In CX Cycle", sponsor:"Navaid",           segment:"Enterprise",       score:4.6,  csm:"Jen M",            clientContact:"Carmen Chan, SVP Total Rewards",       needsReassign:false, lastMeeting:"2025-06-24", nextMeeting:"2025-12-24", sfId:"0016A000005UH27QAG", notes:"Flagged as RISK by JM"},
+  {name:"Deloitte",               status:"In CX Cycle", sponsor:"Cherif",           segment:"Enterprise",       score:3.6,  csm:"Azélie Pouliot",   clientContact:"Pascal Occean / Nancy Stallone",       needsReassign:false, lastMeeting:"2025-05-22", nextMeeting:"2025-11-22", sfId:"0016A000005UI7eQAG", notes:""},
+  {name:"Dessercom",              status:"In CX Cycle", sponsor:"Melissa Trottier", segment:"Mid-Market",       score:2.4,  csm:"Melissa Trottier", clientContact:"Marie Rodrigue",                       needsReassign:false, lastMeeting:"2025-05-29", nextMeeting:"2025-11-29", sfId:"0016A00000ZDXJbQAP", notes:""},
+  {name:"Catholic Charities",     status:"NEW",         sponsor:"Bram",             segment:"Enterprise",       score:null, csm:"",                 clientContact:"Wendy Hoffmann, CAO",                  needsReassign:false, lastMeeting:null,         nextMeeting:"2026-01-01", sfId:"0013u000010dSKiAAM", notes:"New Client — first year in-cycle"},
+  {name:"Commissionaires Ottawa", status:"No response", sponsor:"Spencer",          segment:"Enterprise",       score:null, csm:"",                 clientContact:"Michel Charron",                       needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0013u000010dSLCAA2", notes:""},
+  {name:"CSSMB",                  status:"No response", sponsor:"Melissa Trottier", segment:"Enterprise",       score:null, csm:"Melissa Trottier", clientContact:"Annie Godin",                          needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000006W0c0QAC", notes:""},
+  {name:"CFMWS",                  status:"In CX Cycle", sponsor:"Bram",             segment:"Enterprise",       score:3.6,  csm:"Azélie Pouliot",   clientContact:"Robin Ross",                           needsReassign:false, lastMeeting:"2025-06-16", nextMeeting:"2025-12-16", sfId:"0016A000005UH58QAG", notes:""},
+  {name:"Intact (SL)",            status:"In CX Cycle", sponsor:"JN",               segment:"Sun Life Account", score:4.2,  csm:"Alex Gomez",       clientContact:"Robert Dumas / Mathieu Boisvert",      needsReassign:true,  lastMeeting:"2025-05-28", nextMeeting:"2025-11-28", sfId:"0016A000005UIBoQAO", notes:""},
+  {name:"Groupe Germain",         status:"On Hold",     sponsor:"Cherif",           segment:"Mid-Market",       score:null, csm:"Melissa Trottier", clientContact:"TBC",                                  needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHsSQAW", notes:""},
+  {name:"Englobe",                status:"NEW",         sponsor:"JN",               segment:"Enterprise",       score:null, csm:"",                 clientContact:"Marie-France Lavallee, SVP HR",         needsReassign:true,  lastMeeting:null,         nextMeeting:"2025-12-01", sfId:"0016A000005UI8FQAW", notes:"New Client — first year in-cycle"},
+  {name:"Canada Life",            status:"In CX Cycle", sponsor:"Cherif",           segment:"Partner",          score:3.0,  csm:"Alex Gomez",       clientContact:"Rishi Jain, AVP Product",               needsReassign:false, lastMeeting:"2025-07-30", nextMeeting:"2026-01-30", sfId:"0016A000005UHrPQAW", notes:""},
+  {name:"Bell",                   status:"In CX Cycle", sponsor:"Cherif",           segment:"Enterprise",       score:4.0,  csm:"Azélie Pouliot",   clientContact:"Mirko Bibic, CEO",                     needsReassign:false, lastMeeting:"2025-05-27", nextMeeting:"2025-11-27", sfId:"0016A000005UHrfQAG", notes:""},
+  {name:"FGF Brands",             status:"On Hold",     sponsor:"Bram",             segment:"Enterprise",       score:null, csm:"",                 clientContact:"Lori Procher",                         needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHFkQAO", notes:"CX interview not appropriate at this time"},
+  {name:"Lassonde Industries",    status:"In CX Cycle", sponsor:"Navaid",           segment:"Mid-Market",       score:4.8,  csm:"Azélie Pouliot",   clientContact:"Mathieu Simard, CHRO",                 needsReassign:false, lastMeeting:"2025-06-09", nextMeeting:"2025-12-09", sfId:"0016A000007HlUiQAK", notes:""},
+  {name:"Keywords",               status:"No response", sponsor:"Melissa Trottier", segment:"Enterprise",       score:null, csm:"Melissa Trottier", clientContact:"Julie Morin",                          needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A00000AGy14QAD", notes:""},
+  {name:"Fairstone",              status:"In CX Cycle", sponsor:"Melissa Trottier", segment:"Mid-Market",       score:4.7,  csm:"Melissa Trottier", clientContact:"David Soulière, VP Total Rewards",     needsReassign:false, lastMeeting:"2025-05-16", nextMeeting:"2025-11-16", sfId:"0016A000005UHBoQAO", notes:""},
+  {name:"Banque Nationale",       status:"In CX Cycle", sponsor:"Cherif",           segment:"Enterprise",       score:4.4,  csm:"Melissa Trottier", clientContact:"Patrick Turcotte / Brigitte Banville", needsReassign:false, lastMeeting:"2025-06-03", nextMeeting:"2025-12-03", sfId:"0016A000005UIH2QAO", notes:""},
+  {name:"Cencora",                status:"No response", sponsor:"Kristine",         segment:"Enterprise",       score:null, csm:"",                 clientContact:"Silvana Battaglia",                    needsReassign:false, lastMeeting:null,         nextMeeting:null,         sfId:"0016A000005UHYrQAO", notes:""},
+];
+
+let extras = [];
+try { extras = JSON.parse(localStorage.getItem('cx_extras')||'[]'); } catch(e){}
+
+let auditLog = [
+  {t:"2026-05-27 09:14", by:"Azélie Pouliot",  ico:"⏳", html:"<strong>IBM (SL)</strong> flagged as Needs (Re)assignment"},
+  {t:"2026-05-27 09:10", by:"Azélie Pouliot",  ico:"⏳", html:"<strong>Intact (SL)</strong> flagged as Needs (Re)assignment"},
+  {t:"2026-05-26 16:45", by:"Azélie Pouliot",  ico:"➕", html:"<strong>Longo's</strong> added — Sponsor: Bram, Segment: Enterprise"},
+  {t:"2026-05-26 16:43", by:"Azélie Pouliot",  ico:"➕", html:"<strong>Sienna Senior Living</strong> added — Sponsor: Kristine"},
+  {t:"2026-05-26 16:40", by:"Azélie Pouliot",  ico:"➕", html:"<strong>CIMA+</strong> added — Sponsor: JN, Segment: Enterprise"},
+  {t:"2026-05-15 11:22", by:"System",           ico:"🔄", html:"Weekly Notion sync completed — 63 accounts refreshed"},
+  {t:"2026-05-14 14:30", by:"Azélie Pouliot",  ico:"⏳", html:"<strong>Englobe</strong> flagged as Needs (Re)assignment"},
+  {t:"2026-05-14 14:28", by:"Azélie Pouliot",  ico:"⏳", html:"<strong>Raymond Chabot</strong> flagged as Needs (Re)assignment"},
+  {t:"2026-05-12 10:05", by:"Azélie Pouliot",  ico:"📝", html:"<strong>IGM Financial</strong> notes updated: Flagged as RISK account by JM"},
+  {t:"2026-05-08 09:30", by:"System",           ico:"🔄", html:"Weekly Notion sync completed — 61 accounts refreshed"},
+  {t:"2026-05-05 16:00", by:"Azélie Pouliot",  ico:"➕", html:"<strong>CI Investment</strong> added — Sponsor: Navaid"},
+  {t:"2026-05-01 11:15", by:"System",           ico:"📅", html:"Outreach reminder triggered for <strong>Couche-Tard</strong>"},
+  {t:"2026-04-28 14:20", by:"Azélie Pouliot",  ico:"⏳", html:"<strong>UAP & GPC</strong> flagged as Needs (Re)assignment"},
+  {t:"2026-04-15 09:00", by:"System",           ico:"🔄", html:"Weekly Notion sync completed — 58 accounts refreshed"},
+];
+
+/* ─── MOCK SF DATA ──────────────────────────────────────── */
+const MOCK_ARR = {Bell:"$4.2M",CGI:"$1.8M","Banque Nationale":"$2.1M",Deloitte:"$1.5M","Couche-Tard":"$1.2M","IGM Financial":"$890K",WSP:"$780K",Mercer:"$650K",Aon:"$1.1M","Sun Life Canada":"$2.8M","Intact (SL)":"$1.4M","IBM (SL)":"$1.6M","Canada Life":"$950K",Beneva:"$720K",ADP:"$480K","Ville de Laval":"$340K",Fairstone:"$620K","Lassonde Industries":"$410K",SGS:"$540K",CFMWS:"$380K","Banque Nationale":"$2.1M","Sun Life US":"$730K",CSSMB:"$520K"};
+const MOCK_HS  = {Bell:78,CGI:92,"Banque Nationale":85,Deloitte:71,"Couche-Tard":88,"IGM Financial":82,WSP:76,Mercer:84,Fairstone:90,"Lassonde Industries":88,SGS:74,CFMWS:79,"Canada Life":65,Aon:80,"IBM (SL)":86,"Sun Life US":72,"Intact (SL)":81};
+
+/* ─── HELPERS ───────────────────────────────────────────── */
+function all() { return [...SEED, ...extras]; }
+
+function fmtDate(d) {
+  if (!d) return '—';
+  const [y,m,day] = d.split('-');
+  const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${M[+m-1]} ${+day}, ${y}`;
+}
+
+const SC = {name:"Account",sponsor:"Exec Sponsor",status:"CX Status",score:"CX Score",segment:"Segment",csm:"GTM Owner",nextMeeting:"Next Meeting"};
+const STATUS_CLS = {"In CX Cycle":"b-cycle","NEW":"b-new","No response":"b-noresp","On Hold":"b-hold","Overdue":"b-overdue"};
+const SEG_CLS    = {"Enterprise":"b-ent","Mid-Market":"b-mid","Partner":"b-par","Sun Life Account":"b-sl"};
+
+function sBadge(s) { if(!s) return '<span class="badge b-null">—</span>'; return `<span class="badge ${STATUS_CLS[s]||'b-null'}">${s}</span>`; }
+function segBadge(s) { return `<span class="badge ${SEG_CLS[s]||'b-null'}">${s||'—'}</span>`; }
+
+function scoreEl(v) {
+  if (v===null||v===undefined) return '<span class="score sc-nil">—</span>';
+  const c = v>=4?'sc-hi':v>=3?'sc-mid':'sc-lo';
+  return `<span class="score ${c}">${(+v).toFixed(1)}</span>`;
+}
+
+const SP_CLR = {Cherif:"#E11D48",Alexis:"#3B82F6",Bram:"#059669",JN:"#7C3AED",Jennifer:"#EC4899",Kristine:"#D97706",Lilian:"#EAB308",Spencer:"#6B7280",Navaid:"#64748B","Melissa Trottier":"#0EA5E9","Alexandra Gomez":"#8B5CF6","Valérie Brasseur":"#06B6D4"};
+function spClr(n) { return SP_CLR[n]||'#9CA3AF'; }
+function spInit(n) { if(!n) return '?'; return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+
+function avaEl(name, sz=24) {
+  const c = spClr(name);
+  return `<span class="ava" style="width:${sz}px;height:${sz}px;background:${c}22;color:${c};font-size:${Math.round(sz*.38)}px">${spInit(name)}</span>`;
+}
+
+function ring(pct, color, sz=38) {
+  // r=15.9 → circumference ≈ 100
+  const fill = Math.round(pct);
+  const rest = 100 - fill;
+  return `<svg viewBox="0 0 36 36" style="width:${sz}px;height:${sz}px">
+    <circle cx="18" cy="18" r="15.9" fill="none" stroke="#E8E8E8" stroke-width="3.5"/>
+    <circle cx="18" cy="18" r="15.9" fill="none" stroke="${color}" stroke-width="3.5"
+            stroke-dasharray="${fill} ${rest}" stroke-dashoffset="25"/>
+    <text x="18" y="21" text-anchor="middle" font-size="8" font-weight="800" fill="${color}" font-family="inherit">${fill}%</text>
+  </svg>`;
+}
+
+/* ─── OVERVIEW ──────────────────────────────────────────── */
+function renderOverview() {
+  const A = all();
+  const inCycle = A.filter(a=>a.status==='In CX Cycle').length;
+  const pending = A.filter(a=>a.needsReassign).length;
+  const noResp  = A.filter(a=>a.status==='No response').length;
+  const scores  = A.filter(a=>a.score!==null).map(a=>a.score);
+  const avg     = scores.length ? (scores.reduce((a,b)=>a+b,0)/scores.length) : null;
+
+  document.getElementById('navChip').textContent = pending;
+
+  const cyclePct = Math.round(inCycle/A.length*100);
+  const pendPct  = Math.round(pending/A.length*100);
+
+  document.getElementById('statRow').innerHTML = `
+    <div class="stat-card al-green">
+      <div class="stat-ring">${ring(cyclePct,'#2DA06C',38)}</div>
+      <div class="stat-lbl">Total Accounts</div>
+      <div class="stat-val">${A.length}</div>
+      <div class="stat-sub">${inCycle} in active CX cycle</div>
+    </div>
+    <div class="stat-card al-green">
+      <div class="stat-ring">${ring(cyclePct,'#2DA06C',38)}</div>
+      <div class="stat-lbl">In CX Cycle</div>
+      <div class="stat-val c-green">${inCycle}</div>
+      <div class="stat-sub">${cyclePct}% of total accounts</div>
+    </div>
+    <div class="stat-card al-purple">
+      <div class="stat-ring">${ring(pendPct,'#6A35C2',38)}</div>
+      <div class="stat-lbl">Pending Match</div>
+      <div class="stat-val c-purple">${pending}</div>
+      <div class="stat-sub">Need sponsor (re)assignment</div>
+    </div>
+    <div class="stat-card al-amber">
+      <div class="stat-lbl">Avg CX Score</div>
+      <div class="stat-val ${avg?avg>=4?'c-green':avg>=3?'c-amber':'c-red':''}">${avg?avg.toFixed(1):'—'}</div>
+      <div class="stat-sub">Out of 5.0 · ${scores.length} accounts scored</div>
+    </div>
+  `;
+
+  // Action items
+  const actions = [];
+  A.filter(a=>a.needsReassign).forEach(a=>{
+    actions.push({cls:'c-purple',ico:'⏳',ttl:`${a.name} needs a new exec sponsor`,sub:`Currently: ${a.sponsor} · ${a.segment}`});
+  });
+  A.filter(a=>a.status==='No response').forEach(a=>{
+    actions.push({cls:'c-amber',ico:'📵',ttl:`${a.name} — no response`,sub:`${a.sponsor} · follow up required`});
+  });
+  A.filter(a=>a.score!==null && a.score<3).forEach(a=>{
+    actions.push({cls:'c-red',ico:'🔴',ttl:`${a.name} — low CX score (${a.score})`,sub:`${a.sponsor} · score below threshold`});
+  });
+
+  let ag = '';
+  if (!actions.length) { ag = '<div class="empty">✅ No urgent actions right now</div>'; }
+  else {
+    ag = actions.map(a=>`
+      <div class="action-item ${a.cls}">
+        <span class="ai-ico">${a.ico}</span>
+        <div class="ai-body">
+          <div class="ai-ttl">${a.ttl}</div>
+          <div class="ai-sub">${a.sub}</div>
+        </div>
+        <span class="ai-arr">›</span>
+      </div>`).join('');
+  }
+  document.getElementById('actionGrid').innerHTML = ag;
+
+  // Status breakdown
+  const grp={};
+  A.forEach(a=>{ const s=a.status||'Unknown'; grp[s]=(grp[s]||0)+1; });
+  const order=['In CX Cycle','NEW','No response','On Hold','Overdue','Unknown'];
+  const clr={'In CX Cycle':'#2DA06C','NEW':'#3730A3','No response':'#C97C00','On Hold':'#9CA3AF','Overdue':'#D03025','Unknown':'#C0C0C0'};
+  const mx = Math.max(...Object.values(grp));
+  document.getElementById('bkCard').innerHTML = order.filter(s=>grp[s]).map(s=>`
+    <div class="bk-row">
+      <span class="bk-dot" style="background:${clr[s]}"></span>
+      <span class="bk-name">${s}</span>
+      <div class="bk-bar"><div class="bk-fill" style="width:${grp[s]/mx*100}%;background:${clr[s]}"></div></div>
+      <span class="bk-n">${grp[s]}</span>
+      <span class="bk-pct">${Math.round(grp[s]/A.length*100)}%</span>
+    </div>`).join('');
+
+  // Sponsor load
+  const sps={};
+  A.forEach(a=>{if(!a.sponsor)return;if(!sps[a.sponsor])sps[a.sponsor]={t:0,c:0};sps[a.sponsor].t++;if(a.status==='In CX Cycle')sps[a.sponsor].c++;});
+  const spArr=Object.entries(sps).sort((a,b)=>b[1].t-a[1].t);
+  const mxT=Math.max(...spArr.map(([,v])=>v.t));
+  document.getElementById('loadCard').innerHTML = spArr.map(([n,d])=>`
+    <div class="load-row">
+      ${avaEl(n,26)}
+      <span class="load-name">${n}</span>
+      <div class="load-bar"><div class="load-fill" style="width:${d.t/mxT*100}%"></div></div>
+      <span class="load-n">${d.t}</span>
+      <span class="load-cyc">${d.c} in cycle</span>
+    </div>`).join('');
+}
+
+/* ─── WAITLIST CARD ─────────────────────────────────────── */
+function renderWL() {
+  const wl = all().filter(a=>a.needsReassign);
+  if (!wl.length) { document.getElementById('wlCard').innerHTML='<div class="empty">✅ No accounts pending sponsor match</div>'; return; }
+  document.getElementById('wlCard').innerHTML = `<div style="overflow-x:auto"><table>
+    <thead><tr><th>Account</th><th>Current Sponsor</th><th>Segment</th><th>CX Status</th><th>CX Score</th><th>Next Meeting</th><th>Client Contact</th><th>Notes</th></tr></thead>
+    <tbody>${wl.map(a=>`<tr>
+      <td><div class="acct-name">${a.name}</div></td>
+      <td><div class="ava-group">${avaEl(a.sponsor)}<span class="ava-name">${a.sponsor||'—'}</span></div></td>
+      <td>${segBadge(a.segment)}</td>
+      <td>${sBadge(a.status)}</td>
+      <td>${scoreEl(a.score)}</td>
+      <td style="font-size:12px;color:var(--text-muted);white-space:nowrap">${fmtDate(a.nextMeeting)}</td>
+      <td style="font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-mid)">${a.clientContact||'—'}</td>
+      <td style="font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)">${a.notes||'—'}</td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+/* ─── ACCOUNTS TABLE ────────────────────────────────────── */
+let sortK='name', sortD=1;
+function sortBy(k){ if(sortK===k)sortD*=-1;else{sortK=k;sortD=1;} renderTable(); }
+
+function renderTable() {
+  const srch=document.getElementById('srch').value.toLowerCase();
+  const fSt=document.getElementById('fSt').value;
+  const fSp=document.getElementById('fSp').value;
+  const fSeg=document.getElementById('fSeg').value;
+
+  let data=all().filter(a=>{
+    if(srch && !a.name.toLowerCase().includes(srch) && !(a.sponsor||'').toLowerCase().includes(srch) && !(a.csm||'').toLowerCase().includes(srch)) return false;
+    if(fSt  && a.status!==fSt)   return false;
+    if(fSp  && a.sponsor!==fSp)  return false;
+    if(fSeg && a.segment!==fSeg) return false;
+    return true;
+  });
+
+  data.sort((a,b)=>{
+    let va=a[sortK]??'', vb=b[sortK]??'';
+    if(typeof va==='string') va=va.toLowerCase();
+    if(typeof vb==='string') vb=vb.toLowerCase();
+    return va<vb?-sortD:va>vb?sortD:0;
+  });
+
+  document.getElementById('acctCt').textContent=`${data.length} account${data.length!==1?'s':''}`;
+  const body=document.getElementById('acctBody');
+  if(!data.length){body.innerHTML='<tr><td colspan="9" class="empty">No accounts match your filters</td></tr>';return;}
+  body.innerHTML=data.map(a=>`<tr>
+    <td>
+      <div class="acct-name">${a.needsReassign?'<span style="color:var(--purple);margin-right:3px" title="Needs reassignment">⏳</span>':''}${a.name}</div>
+      <div class="acct-seg">${a.segment}</div>
+    </td>
+    <td><div class="ava-group">${avaEl(a.sponsor)}<span class="ava-name">${a.sponsor||'—'}</span></div></td>
+    <td>${sBadge(a.status)}</td>
+    <td>${scoreEl(a.score)}</td>
+    <td>${segBadge(a.segment)}</td>
+    <td style="font-size:12px;color:var(--text-mid)">${a.csm||'—'}</td>
+    <td style="font-size:12px;color:var(--text-muted);white-space:nowrap">${fmtDate(a.nextMeeting)}</td>
+    <td style="font-size:12px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-mid)">${a.clientContact||'—'}</td>
+    <td style="font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-muted)">${a.notes||'—'}</td>
+  </tr>`).join('');
+}
+
+function populateSponsorFilter(){
+  const sel=document.getElementById('fSp');
+  [...new Set(SEED.map(a=>a.sponsor).filter(Boolean))].sort().forEach(s=>{
+    const o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o);
+  });
+}
+
+function exportCSV(){
+  const rows=[['Account','Sponsor','Status','Score','Segment','GTM Owner','Next Meeting','Client Contact','Notes'],...all().map(a=>[a.name,a.sponsor||'',a.status||'',a.score??'',a.segment,a.csm,a.nextMeeting||'',a.clientContact,a.notes])];
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const el=document.createElement('a'); el.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); el.download='cx-accounts.csv'; el.click();
+}
+
+/* ─── SPONSOR GRID ──────────────────────────────────────── */
+function renderSponsors(){
+  const A=all(); const map={};
+  A.forEach(a=>{if(!a.sponsor)return;if(!map[a.sponsor])map[a.sponsor]=[];map[a.sponsor].push(a);});
+  const arr=Object.entries(map).sort((a,b)=>b[1].length-a[1].length);
+  document.getElementById('spGrid').innerHTML=arr.map(([n,accs])=>{
+    const c=spClr(n);
+    const inC=accs.filter(a=>a.status==='In CX Cycle').length;
+    const pend=accs.filter(a=>a.needsReassign).length;
+    const scs=accs.filter(a=>a.score!==null).map(a=>a.score);
+    const avg=scs.length?(scs.reduce((a,b)=>a+b,0)/scs.length).toFixed(1):null;
+    return `<div class="sp-card">
+      <div class="sp-hd">
+        <div class="sp-ava" style="background:${c}22;color:${c}">${spInit(n)}</div>
+        <div><div class="sp-name">${n}</div><div class="sp-meta">${accs.length} account${accs.length!==1?'s':''} · EMT Exec Sponsor</div></div>
+      </div>
+      <div class="sp-nums">
+        <div><div class="sp-nv">${accs.length}</div><div class="sp-nl">Total</div></div>
+        <div><div class="sp-nv" style="color:var(--green)">${inC}</div><div class="sp-nl">In Cycle</div></div>
+        <div><div class="sp-nv" style="color:${avg?+avg>=4?'var(--green)':+avg>=3?'var(--amber)':'var(--red)':'var(--text-muted)'}">${avg||'—'}</div><div class="sp-nl">Avg Score</div></div>
+        ${pend?`<div><div class="sp-nv" style="color:var(--purple)">${pend}</div><div class="sp-nl">Pending</div></div>`:''}
+      </div>
+      <div>${accs.slice(0,7).map(a=>`<div class="sp-row">
+        <span class="sp-rn">${a.name}</span>
+        <div style="display:flex;align-items:center;gap:5px">${sBadge(a.status)}${a.score!==null?scoreEl(a.score):''}</div>
+      </div>`).join('')}
+      ${accs.length>7?`<div style="font-size:11px;color:var(--text-muted);text-align:center;padding:5px">+${accs.length-7} more</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ─── SF TABLE ──────────────────────────────────────────── */
+function renderSF(){
+  const mapped=all().filter(a=>a.sfId);
+  document.getElementById('sfBody').innerHTML=mapped.map(a=>{
+    const arr=MOCK_ARR[a.name]||'—';
+    const hs=MOCK_HS[a.name];
+    const hsEl=hs?`<span style="font-weight:700;color:${hs>=80?'var(--green)':hs>=60?'var(--amber)':'var(--red)'}">${hs}</span>`:'—';
+    return `<tr>
+      <td><div class="acct-name">${a.name}</div></td>
+      <td>${segBadge(a.segment)}</td>
+      <td><code style="font-size:10px;color:var(--text-muted);background:var(--bg);padding:2px 5px;border-radius:4px">${a.sfId}</code></td>
+      <td>${sBadge(a.status)}</td>
+      <td><div class="ava-group">${avaEl(a.sponsor)}<span class="ava-name">${a.sponsor||'—'}</span></div></td>
+      <td>${scoreEl(a.score)}</td>
+      <td style="font-weight:600">${arr!=='—'?arr:'<span style="color:var(--text-muted)">—</span>'}</td>
+      <td>${hsEl}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ─── AUDIT ─────────────────────────────────────────────── */
+function renderAudit(){
+  document.getElementById('auditCard').innerHTML=auditLog.map(e=>`
+    <div class="au-row">
+      <div class="au-t">${e.t}</div>
+      <div class="au-ico">${e.ico}</div>
+      <div><div class="au-msg">${e.html}</div><div class="au-by">by ${e.by}</div></div>
+    </div>`).join('');
+}
+
+function exportAudit(){
+  const rows=[['Time','By','Action'],...auditLog.map(e=>[e.t,e.by,e.html.replace(/<[^>]+>/g,'')])];
+  const csv=rows.map(r=>r.map(c=>`"${c}"`).join(',')).join('\n');
+  const el=document.createElement('a');el.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);el.download='cx-audit.csv';el.click();
+}
+
+/* ─── PAGE SWITCH ───────────────────────────────────────── */
+function go(id, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  el.classList.add('active');
+}
+
+/* ─── MODAL ─────────────────────────────────────────────── */
+function openModal()  { document.getElementById('overlay').classList.add('open'); }
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+document.getElementById('overlay').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeModal(); });
+
+function addToWaitlist(){
+  const name=document.getElementById('mName').value.trim();
+  if(!name){document.getElementById('mName').focus();return;}
+  const now=new Date();
+  const ts=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const entry={name,status:'NEW',sponsor:document.getElementById('mSpons').value.trim()||'TBD',segment:document.getElementById('mSeg').value,score:null,csm:'',clientContact:document.getElementById('mContact').value.trim(),needsReassign:true,lastMeeting:null,nextMeeting:null,sfId:document.getElementById('mSfId').value.trim(),notes:document.getElementById('mNotes').value.trim(),isManual:true};
+  extras.push(entry);
+  try{localStorage.setItem('cx_extras',JSON.stringify(extras));}catch(e){}
+  auditLog.unshift({t:ts,by:'Azélie Pouliot',ico:'⏳',html:`<strong>${name}</strong> added to waitlist — pending sponsor match`});
+  closeModal();
+  ['mName','mSpons','mContact','mSfId','mNotes'].forEach(id=>document.getElementById(id).value='');
+  renderAll();
+}
+
+/* ─── INIT ──────────────────────────────────────────────── */
+function renderAll(){
+  renderOverview();
+  renderWL();
+  renderTable();
+  renderSponsors();
+  renderSF();
+  renderAudit();
+}
+populateSponsorFilter();
+renderAll();
+</script>
+</body>
+</html>
